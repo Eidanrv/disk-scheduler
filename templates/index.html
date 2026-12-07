@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disk Scheduler | Sistemas Operativos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">DS</div>
+    <div><strong>PLANIFICADOR DE DISCOS</strong><small>LABORATORIO DE SISTEMAS OPERATIVOS</small></div>
+    <span class="status"><i></i> SIMULADOR LISTO</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PROYECTO · PLANIFICACIÓN DE DISCO</p>
+        <h1>Simulador de algoritmos<br><span>de planificación de disco</span></h1>
+        <p class="intro">Genera solicitudes aleatorias, simula el movimiento del cabezal y compara el rendimiento de cinco algoritmos.</p>
+      </div>
+      <div class="hero-chip"><b>05</b><span>ALGORITMOS<br>DISPONIBLES</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">01 / CONFIGURACIÓN</p><h2>Parámetros del disco</h2></div><span class="muted">Personaliza la simulación</span></div>
+      <div class="form-grid">
+        <label>Algoritmo
+          <select id="algorithm">
+            <option value="FCFS">FCFS</option><option value="SSTF">SSTF</option>
+            <option value="SCAN">SCAN</option><option value="C-SCAN">C-SCAN</option>
+            <option value="N-STEP">SCAN de N pasos</option>
+          </select>
+        </label>
+        <label>Número de pistas<input id="tracks" type="number" min="2" value="500"></label>
+        <label>Posición inicial del cabezal<input id="head" type="number" min="0" value="100"></label>
+        <label>Número de peticiones<input id="count" type="number" min="1" max="100000" value="1000"></label>
+        <label>Tiempo entre pistas (ms)<input id="seekMs" type="number" min="0" step="0.5" value="2"></label>
+        <label>Dirección inicial
+          <select id="direction"><option value="right">Hacia pistas mayores →</option><option value="left">Hacia pistas menores ←</option></select>
+        </label>
+        <label id="nStepWrap" class="hidden">Tamaño del lote N<input id="nStep" type="number" min="1" value="100"></label>
+      </div>
+      <div class="actions"><button id="runBtn">▶ Ejecutar simulación</button><span id="message">Se generarán peticiones aleatorias al ejecutar.</span></div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="section-heading result-heading"><div><p class="eyebrow">02 / RESULTADOS</p><h2>Rendimiento del algoritmo</h2></div><span class="pill" id="algorithmPill">FCFS</span></div>
+      <div class="metric-grid">
+        <article class="metric"><span>COSTO TOTAL</span><strong id="cost">—</strong><small>movimientos de pista</small></article>
+        <article class="metric"><span>BÚSQUEDA MEDIA</span><strong id="average">—</strong><small>pistas por petición</small></article>
+        <article class="metric"><span>TIEMPO TOTAL</span><strong id="time">—</strong><small>milisegundos</small></article>
+        <article class="metric"><span>DESVIACIÓN ESTÁNDAR</span><strong id="std">—</strong><small>variabilidad del recorrido</small></article>
+      </div>
+      <div class="panel chart-panel">
+        <div class="section-heading"><div><p class="eyebrow">03 / VISUALIZACIÓN</p><h2>Recorrido del cabezal</h2></div><span class="muted">Eje X: orden de atención · Eje Y: pista</span></div>
+        <div class="chart-wrap"><canvas id="movementChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><div><p class="eyebrow">04 / ANÁLISIS</p><h2>Detalle de la ejecución</h2></div></div>
+        <div class="detail-grid">
+          <div><span class="detail-label">Complejidad temporal</span><p id="complexity">—</p></div>
+          <div><span class="detail-label">Peticiones generadas</span><p id="requestCount">—</p></div>
+          <div><span class="detail-label">Primeras pistas solicitadas</span><p id="requestPreview">—</p></div>
+          <div><span class="detail-label">Orden de atención (primeras 30)</span><p id="orderPreview">—</p></div>
+        </div>
+      </div>
+    </section>
+    <footer>DISK SCHEDULER <span>Proyecto de Sistemas Operativos</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
